@@ -3,7 +3,7 @@ import React from "react";
 
 const GameCardSceliton = () => {
   return (
-    <Card.Root width="320px" borderRadius={10} overflow={"hidden"}>
+    <Card.Root>
       <Skeleton height="200px" />
       <Card.Body>
         <SkeletonText />
