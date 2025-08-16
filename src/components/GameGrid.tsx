@@ -1,17 +1,16 @@
-import useGame, { type Platform } from "@/hooks/useGame";
+import useGame from "@/hooks/useGame";
 import { SimpleGrid, Text } from "@chakra-ui/react";
 import GameCard from "./GameCard";
 import GameCardSceliton from "./GameCardSceliton";
 import GameCardContainer from "./GameCardContainer";
-import type { Genre } from "@/hooks/useGenre";
+import type { GameQuery } from "@/App";
 
 interface Props {
-  selectedGenre: Genre | null;
-  selectedPlatform: Platform | null;
+  gameQuery: GameQuery | null;
 }
 
-const GameGrid = ({ selectedGenre, selectedPlatform }: Props) => {
-  const { data, error, isLoading } = useGame(selectedGenre, selectedPlatform);
+const GameGrid = ({ gameQuery }: Props) => {
+  const { data, error, isLoading } = useGame(gameQuery);
   const skeleton = [1, 2, 3, 4, 5, 6, 7, 8];
   return (
     <>
@@ -28,6 +27,11 @@ const GameGrid = ({ selectedGenre, selectedPlatform }: Props) => {
               <GameCardSceliton />
             </GameCardContainer>
           ))}
+        {data.length === 0 && (
+          <Text color="gray.500" textAlign="center">
+            No games found for the selected filters.
+          </Text>
+        )}
         {data.map((game) => (
           <GameCardContainer key={game.id}>
             <GameCard game={game} />
