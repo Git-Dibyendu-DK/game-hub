@@ -35,7 +35,7 @@ const PlatformIconList = ({ platforms }: Props) => {
       {platforms.map((platform) => (
         <Icon
           key={platform.id}
-          as={IconMap[platform.slug]}
+          as={IconMap[platform.slug] || ""}
           color={"gray.500"}
         />
       ))}
