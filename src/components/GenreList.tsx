@@ -1,7 +1,11 @@
-import useGenre from "@/hooks/useGenre";
-import { HStack, Image, List, Spinner, Text } from "@chakra-ui/react";
+import useGenre, { type Genre } from "@/hooks/useGenre";
+import { Button, HStack, Image, Link, List, Spinner } from "@chakra-ui/react";
 
-const GenreList = () => {
+interface Props {
+  onSelectedGenre: (genre: Genre) => void;
+}
+
+const GenreList = ({ onSelectedGenre }: Props) => {
   const { data, isLoading, error } = useGenre();
 
   {
@@ -11,11 +15,21 @@ const GenreList = () => {
 
   return (
     <List.Root unstyled={true}>
-      {data.map((g) => (
-        <List.Item key={g.id} paddingY="5px">
+      {data.map((genre) => (
+        <List.Item key={genre.id} paddingY="5px">
           <HStack>
-            <Image boxSize="32px" borderRadius={8} src={g.image_background} />
-            <Text>{g.name}</Text>
+            <Image
+              boxSize="32px"
+              borderRadius={8}
+              src={genre.image_background}
+            />
+            <Button
+              onClick={() => onSelectedGenre(genre)}
+              asChild
+              variant={"plain"}
+            >
+              <Link>{genre.name}</Link>
+            </Button>
           </HStack>
         </List.Item>
       ))}

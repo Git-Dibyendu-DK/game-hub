@@ -1,5 +1,5 @@
 import apiClient from "@/Services/api-client";
-import { CanceledError } from "axios";
+import { CanceledError, type AxiosRequestConfig } from "axios";
 import { useEffect, useState } from "react";
 
 interface Response<T> {
@@ -7,7 +7,11 @@ interface Response<T> {
   results: T[];
 }
 
-const useData = <T>(endpoint: string) => {
+const useData = <T>(
+  endpoint: string,
+  requestConfig?: AxiosRequestConfig,
+  deps?: any[]
+) => {
   const [data, setData] = useState<T[]>([]);
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -17,6 +21,7 @@ const useData = <T>(endpoint: string) => {
       setError("");
       const response = await apiClient.get<Response<T>>(endpoint, {
         signal: controller.signal,
+        ...requestConfig,
       });
       setData(response.data.results);
       setIsLoading(false);
@@ -27,11 +32,14 @@ const useData = <T>(endpoint: string) => {
     }
   };
 
-  useEffect(() => {
-    const controller = new AbortController();
-    fetchGames(controller);
-    return () => controller.abort();
-  }, []);
+  useEffect(
+    () => {
+      const controller = new AbortController();
+      fetchGames(controller);
+      return () => controller.abort();
+    },
+    deps ? [...deps] : []
+  );
 
   return { data, error, isLoading };
 };

@@ -3,9 +3,14 @@ import { SimpleGrid, Text } from "@chakra-ui/react";
 import GameCard from "./GameCard";
 import GameCardSceliton from "./GameCardSceliton";
 import GameCardContainer from "./GameCardContainer";
+import type { Genre } from "@/hooks/useGenre";
 
-const GameGrid = () => {
-  const { data, error, isLoading } = useGame();
+interface Props {
+  selectedGenre: Genre | null;
+}
+
+const GameGrid = ({ selectedGenre }: Props) => {
+  const { data, error, isLoading } = useGame(selectedGenre);
   const skeleton = [1, 2, 3, 4, 5, 6, 7, 8];
   return (
     <>
