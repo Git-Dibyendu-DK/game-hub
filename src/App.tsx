@@ -7,11 +7,12 @@ import type { Genre } from "./hooks/useGenre";
 import { useState } from "react";
 import PlatformSelctor from "./components/PlatformSelctor";
 import type { Platform } from "./hooks/useGame";
-import SortSelector from "./components/SortSelector";
+import SortSelector, { type SortOrder } from "./components/SortSelector";
 
 export interface GameQuery {
   genre: Genre | null;
   platform: Platform | null;
+  sortOrder: SortOrder;
 }
 
 function App() {
@@ -49,7 +50,12 @@ function App() {
                 setGameQuery({ ...gameQuery, platform })
               }
             />
-            <SortSelector />
+            <SortSelector
+              selectedSortOrder={gameQuery.sortOrder?.label}
+              onSelectSortOrder={(sortOrder) =>
+                setGameQuery({ ...gameQuery, sortOrder })
+              }
+            />
           </HStack>
           <GameGrid gameQuery={gameQuery} />
         </GridItem>

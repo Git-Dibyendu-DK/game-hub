@@ -1,13 +1,29 @@
 import { Button, HStack, Menu, Portal, Text } from "@chakra-ui/react";
 import { BsChevronDown } from "react-icons/bs";
 
-const SortSelector = () => {
+interface Props {
+  onSelectSortOrder: (sortOrder: SortOrder) => void;
+  selectedSortOrder?: string;
+}
+export interface SortOrder {
+  value: string;
+  label: string;
+}
+
+const SortSelector = ({ onSelectSortOrder, selectedSortOrder }: Props) => {
+  const sortOrders = [
+    { value: "-added", label: "Date Added" },
+    { value: "-name", label: "name" },
+    { value: "-released", label: "Release date" },
+    { value: "-metacritic", label: "Popularity" },
+    { value: "-rating", label: "Average rating" },
+  ];
   return (
     <Menu.Root>
       <Menu.Trigger asChild>
         <Button size="md" backgroundColor="gray.400">
           <HStack>
-            <Text>Order by: Relevance</Text>
+            <Text>Order by: {selectedSortOrder || "Relevance"}</Text>
             <BsChevronDown />
           </HStack>
         </Button>
@@ -15,11 +31,15 @@ const SortSelector = () => {
       <Portal>
         <Menu.Positioner>
           <Menu.Content>
-            <Menu.Item value="new-txt">New Text File</Menu.Item>
-            <Menu.Item value="new-file">New File...</Menu.Item>
-            <Menu.Item value="new-win">New Window</Menu.Item>
-            <Menu.Item value="open-file">Open File...</Menu.Item>
-            <Menu.Item value="export">Export</Menu.Item>
+            {sortOrders.map((order) => (
+              <Menu.Item
+                value={order.value}
+                key={order.value}
+                onClick={() => onSelectSortOrder(order)}
+              >
+                {order.label}
+              </Menu.Item>
+            ))}
           </Menu.Content>
         </Menu.Positioner>
       </Portal>
