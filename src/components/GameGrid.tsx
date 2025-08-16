@@ -12,7 +12,8 @@ const GameGrid = () => {
       {error && <Text color="red.500">Error fetching games: {error}</Text>}
       <SimpleGrid
         columns={{ sm: 1, md: 2, lg: 3, xl: 4 }}
-        gap={"40px"}
+        spaceX={3}
+        spaceY={2}
         padding={"15px"}
       >
         {isLoading &&

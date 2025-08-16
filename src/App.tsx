@@ -12,15 +12,21 @@ function App() {
           base: `"nav" "main"`,
           lg: `"nav nav" "aside main"`,
         }}
+        templateColumns={{
+          base: "1fr",
+          lg: "200px 1fr",
+        }}
       >
         <GridItem area={"nav"}>
           <Navbar />
         </GridItem>
-        <Show when={{ base: "none", lg: "block" }}>
-          <GridItem area={"aside"} bg={"gold"}>
-            <GenreList />
-          </GridItem>
-        </Show>
+        <GridItem
+          area={"aside"}
+          paddingX={5}
+          display={{ base: "none", lg: "block" }}
+        >
+          <GenreList />
+        </GridItem>
         <GridItem area={"main"}>
           <GameGrid />
         </GridItem>

@@ -1,13 +1,19 @@
 import useGenre from "@/hooks/useGenre";
+import { HStack, Image, List, Text } from "@chakra-ui/react";
 
 const GenreList = () => {
   const { data } = useGenre();
   return (
-    <ul>
+    <List.Root unstyled={true}>
       {data.map((g) => (
-        <li key={g.id}>{g.name}</li>
+        <List.Item key={g.id} paddingY="5px">
+          <HStack>
+            <Image boxSize="32px" borderRadius={8} src={g.image_background} />
+            <Text>{g.name}</Text>
+          </HStack>
+        </List.Item>
       ))}
-    </ul>
+    </List.Root>
   );
 };
 
