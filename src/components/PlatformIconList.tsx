@@ -30,15 +30,19 @@ const PlatformIconList = ({ platforms }: Props) => {
     mac: FaApple,
     web: BsGlobe,
   };
+
   return (
     <HStack marginTop={1}>
-      {platforms.map((platform) => (
-        <Icon
-          key={platform.id}
-          as={IconMap[platform.slug] || ""}
-          color={"gray.500"}
-        />
-      ))}
+      {platforms.map((platform) => {
+        const iconMapComponent = IconMap[platform.slug];
+        if (!iconMapComponent) {
+          console.warn("Unknown platform slug:", platform.slug);
+          return null; // ⛔️ Don’t render invalid icons
+        }
+        return (
+          <Icon key={platform.id} as={iconMapComponent} color={"gray.500"} />
+        );
+      })}
     </HStack>
   );
 };

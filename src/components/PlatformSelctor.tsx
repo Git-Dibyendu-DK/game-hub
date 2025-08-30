@@ -29,6 +29,7 @@ const PlatformSelctor = ({ onSelctedPlatform, selectedPlatform }: Props) => {
                 value="new-txt"
                 key={platform.id}
                 onClick={() => onSelctedPlatform(platform)}
+                style={{ cursor: "pointer" }}
               >
                 {platform.name}
               </Menu.Item>

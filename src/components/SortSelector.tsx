@@ -36,6 +36,7 @@ const SortSelector = ({ onSelectSortOrder, selectedSortOrder }: Props) => {
                 value={order.value}
                 key={order.value}
                 onClick={() => onSelectSortOrder(order)}
+                style={{ cursor: "pointer" }}
               >
                 {order.label}
               </Menu.Item>

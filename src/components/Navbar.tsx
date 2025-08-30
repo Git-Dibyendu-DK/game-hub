@@ -1,4 +1,4 @@
-import { HStack, Image } from "@chakra-ui/react";
+import { HStack, Image, Link } from "@chakra-ui/react";
 import logo from "../assets/logo.webp";
 import ColorModeSwitch from "./ColorModeSwitch";
 import SearchGames from "./SearchGames";
@@ -10,7 +10,9 @@ interface Props {
 const Navbar = ({ onSearch }: Props) => {
   return (
     <HStack padding={"10px"}>
-      <Image src={logo} boxSize={"60px"} />
+      <Link href="/">
+        <Image src={logo} boxSize={"60px"} />
+      </Link>
       <SearchGames onSearch={onSearch} />
       <ColorModeSwitch />
     </HStack>

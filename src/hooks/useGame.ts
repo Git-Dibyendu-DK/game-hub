@@ -13,6 +13,8 @@ export interface Game {
   background_image: string;
   parent_platforms: { platform: Platform }[];
   metacritic: number;
+  released: string;
+  genres: { id: number; name: string; slug: string }[];
 }
 
 const useGame = (gameQuery: GameQuery | null) =>

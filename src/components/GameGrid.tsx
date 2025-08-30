@@ -17,9 +17,9 @@ const GameGrid = ({ gameQuery }: Props) => {
       {error && <Text color="red.500">Error fetching games: {error}</Text>}
       <SimpleGrid
         columns={{ sm: 1, md: 2, lg: 3, xl: 4 }}
-        spaceX={3}
+        spaceX={4}
         spaceY={2}
-        padding={"15px"}
+        padding={"1px"}
       >
         {isLoading &&
           skeleton.map((sklItem) => (
